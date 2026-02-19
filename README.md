@@ -55,3 +55,4 @@ WhatsApp-style chat app with Spring Boot backend, React frontend, and optional t
 
 4. **After cloning elsewhere:**  
    Copy `application.properties.example` to `application.properties` in `Gitdemo/demo/src/main/resources/` and fill in your database and API keys.
+# Messaging-app
