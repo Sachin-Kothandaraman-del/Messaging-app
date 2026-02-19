@@ -1,0 +1,50 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea
+.vscode
+*.iml
+
+# Backend (Spring Boot) - keep existing demo/.gitignore rules
+Gitdemo/demo/target/
+Gitdemo/demo/.mvn/wrapper/maven-wrapper.jar
+
+# Do not commit real credentials
+Gitdemo/demo/src/main/resources/application.properties
+
+# Uploaded files (backend)
+uploads/
+Gitdemo/demo/uploads/
+
+# Frontend
+messaging-app/node_modules
+messaging-app/build
+messaging-app/.pnp
+messaging-app/.env
+messaging-app/.env.local
+messaging-app/.env.development.local
+messaging-app/.env.test.local
+messaging-app/.env.production.local
+
+# Python / Flask toxicity server
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+.eggs/
+
+# Model file (large; add to repo separately or use LFS)
+*.pth
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
