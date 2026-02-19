@@ -1,0 +1,46 @@
+:root {
+    --whatsapp-green: #25D366;
+    --whatsapp-dark-green: #128C7E;
+    --whatsapp-teal: #075E54;
+    --whatsapp-light-green: #DCF8C6;
+    --whatsapp-bg: #ECE5DD;
+    --border-light: #e0e0e0;
+}
+
+.layout-container {
+    display: flex;
+    height: calc(100vh - 60px); /* Adjust based on your navbar height */
+    width: 100%;
+    background-color: var(--whatsapp-bg);
+    position: fixed;
+    top: 60px; /* Adjust based on your navbar height */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+/* Left side - Chats list */
+.layout-container > :first-child {
+    flex: 0 0 30%;
+    min-width: 300px;
+    max-width: 420px;
+    border-right: 1px solid var(--border-light);
+    background-color: #ffffff;
+    overflow-y: auto;
+    position: relative;
+    z-index: 2;
+    box-shadow: 1px 0 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Right side - Messages */
+.layout-container > :last-child {
+    flex: 1;
+    background-color: var(--whatsapp-bg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+    margin-left: 0;
+} 

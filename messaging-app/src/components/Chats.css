@@ -1,0 +1,440 @@
+:root {
+    --whatsapp-green: #25D366;
+    --whatsapp-dark-green: #128C7E;
+    --whatsapp-teal: #075E54;
+    --whatsapp-light-green: #DCF8C6;
+    --whatsapp-bg: #ECE5DD;
+    --whatsapp-sent: #DCF8C6;
+    --whatsapp-received: #ffffff;
+    --text-light: #ffffff;
+    --text-dark: #303030;
+    --border-light: #e0e0e0;
+    --chat-hover: #F5F6F6;
+    --chat-active: #E9EDEF;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Segoe UI, Helvetica Neue, Helvetica, Lucida Grande, Arial, Ubuntu, Cantarell, Fira Sans, sans-serif;
+    background-color: var(--whatsapp-bg);
+    height: 100vh;
+}
+
+.chats-container {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--text-light);
+    position: relative;
+    overflow: hidden;
+}
+
+.chats-header {
+    background: var(--whatsapp-teal);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 59px;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.chats-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.create-chat-button {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s;
+    font-size: 24px;
+    font-weight: 300;
+    width: 40px;
+    height: 40px;
+}
+
+.create-chat-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.search-bar {
+    padding: 8px 12px;
+    background: var(--text-light);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.search-field {
+    margin-bottom: 16px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 9px 12px 9px 40px;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    background-color: #F0F2F5;
+    color: var(--text-dark);
+}
+
+.search-input::placeholder {
+    color: #667781;
+    opacity: 0.8;
+}
+
+.search-input:focus {
+    outline: none;
+    background-color: var(--text-light);
+    box-shadow: 0 0 0 1px var(--border-light);
+}
+
+.chat-list {
+    flex: 1;
+    overflow-y: auto;
+    background-color: var(--text-light);
+    border-right: 1px solid var(--border-light);
+}
+
+.chat-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--text-light);
+    transition: background-color 0.2s ease;
+    position: relative;
+}
+
+.chat-item:hover {
+    background-color: var(--chat-hover);
+}
+
+.chat-item.active {
+    background-color: var(--chat-active);
+}
+
+.chat-item.active:hover {
+    background-color: var(--chat-active);
+}
+
+/* Remove any nth-child rules that might be causing alternating colors */
+.chat-item:nth-child(even),
+.chat-item:nth-child(odd) {
+    background-color: var(--text-light);
+}
+
+.chat-item.active:nth-child(even),
+.chat-item.active:nth-child(odd) {
+    background-color: var(--light-violet);
+}
+
+.chat-avatar {
+    width: 49px;
+    height: 49px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--whatsapp-green) 0%, var(--whatsapp-dark-green) 100%);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    font-size: 18px;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.chat-info {
+    flex: 1;
+    min-width: 0;
+    padding-right: 40px;
+}
+
+.chat-info h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+}
+
+.chat-info p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.8;
+}
+
+.chat-time {
+    font-size: 12px;
+    color: var(--text-dark);
+    white-space: nowrap;
+    margin-left: 8px;
+    opacity: 0.7;
+}
+
+/* Update active chat colors */
+.chat-item.active .chat-info h3,
+.chat-item.active .chat-info p,
+.chat-item.active .chat-time {
+    color: var(--text-dark);
+}
+
+.chat-meta {
+    position: absolute;
+    right: 16px;
+    top: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.delete-chat-button {
+    display: none;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #f44336;
+    color: var(--text-light);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-item:hover .delete-chat-button {
+    display: flex;
+    opacity: 1;
+}
+
+.delete-chat-button:hover {
+    background-color: #d32f2f;
+}
+
+/* Add delete icon */
+.delete-chat-button::before {
+    content: "×";
+    font-size: 24px;
+    line-height: 1;
+    font-weight: bold;
+}
+
+/* Modal styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal-container {
+    background: var(--text-light);
+    width: 90%;
+    max-width: 480px;
+    border-radius: 8px;
+    box-shadow: 0 17px 50px 0 rgba(0, 0, 0, 0.19);
+    position: relative;
+    z-index: 10000;
+    overflow: hidden;
+}
+
+.modal-header {
+    background: var(--whatsapp-teal);
+    color: var(--text-light);
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.modal-form {
+    padding: 20px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.cancel-button {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--whatsapp-green);
+    background: transparent;
+    color: var(--whatsapp-green);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cancel-button:hover {
+    background: rgba(37, 211, 102, 0.1);
+}
+
+.submit-button {
+    flex: 1;
+    padding: 10px;
+    background: var(--whatsapp-green);
+    color: var(--text-light);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.submit-button:hover {
+    background: var(--whatsapp-dark-green);
+}
+
+.user-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 16px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background-color: white;
+}
+
+.user-list h3 {
+    margin: 0;
+    padding: 12px;
+    font-size: 14px;
+    color: var(--whatsapp-teal);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    min-height: 100px; /* Ensure consistent height even when empty */
+}
+
+.user-list li {
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--text-dark);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.2s;
+}
+
+.user-list li:hover {
+    background-color: var(--chat-hover);
+}
+
+.user-list li.selected {
+    background-color: rgba(37, 211, 102, 0.1);
+}
+
+.user-list li.exact-match {
+    background-color: rgba(37, 211, 102, 0.05);
+    border-left: 3px solid var(--whatsapp-green);
+}
+
+.user-list li.exact-match:hover {
+    background-color: rgba(37, 211, 102, 0.1);
+}
+
+.user-name {
+    flex: 1;
+}
+
+.checkmark {
+    color: var(--whatsapp-green);
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+.no-results {
+    text-align: center;
+    padding: 20px 12px;
+    color: var(--whatsapp-teal);
+    font-size: 14px;
+    background: var(--text-light);
+    font-style: italic;
+    opacity: 0.8;
+    cursor: default !important;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.members-field input {
+    background-color: var(--chat-hover);
+    cursor: default;
+}
+
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--whatsapp-teal);
+    font-size: 14px;
+}
+
+.no-chats {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--whatsapp-teal);
+    font-size: 14px;
+    background: var(--text-light);
+}
+
+.helper-text {
+    display: block;
+    color: var(--whatsapp-teal);
+    font-size: 12px;
+    margin-top: 4px;
+    margin-bottom: 16px;
+}
+
+.members-field {
+    margin-bottom: 16px;
+}
+
+.members-field .input-field {
+    margin-bottom: 0;
+}

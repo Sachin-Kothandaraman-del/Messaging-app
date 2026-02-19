@@ -1,0 +1,41 @@
+spring.application.name=demo
+
+# Frontend URL for CORS (change if your React app runs on another port/host)
+app.frontend.url=http://localhost:3001
+
+# Database: copy your Supabase (or PostgreSQL) connection details here
+# Supabase: Project Settings > Database > Connection string (URI or Session mode)
+spring.datasource.url=jdbc:postgresql://YOUR_HOST:5432/postgres?sslmode=require
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_DATABASE_PASSWORD
+
+# Connection pool (optional)
+spring.datasource.hikari.maximum-pool-size=10
+spring.datasource.hikari.minimum-idle=5
+spring.datasource.hikari.connection-timeout=30000
+spring.datasource.hikari.idle-timeout=600000
+spring.datasource.hikari.max-lifetime=1800000
+spring.datasource.hikari.connection-test-query=SELECT 1
+spring.datasource.hikari.validation-timeout=3000
+
+# JPA/Hibernate
+spring.jpa.properties.hibernate.jdbc.batch_size=20
+spring.jpa.properties.hibernate.order_inserts=true
+spring.jpa.properties.hibernate.order_updates=true
+spring.jpa.show-sql=true
+spring.jpa.generate-ddl=true
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.properties.hibernate.format_sql=true
+
+# Groq API key for bot: https://console.groq.com/
+spring.ai.groq-key=YOUR_GROQ_API_KEY
+
+# File upload
+spring.servlet.multipart.enabled=true
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=10MB
+app.upload.dir=uploads
+
+# Toxicity API (Flask server)
+app.toxicity.api.url=http://localhost:5001
